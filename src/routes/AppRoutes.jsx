@@ -41,11 +41,8 @@ function AppRoutes() {
         const { data } = await api.post("/auth/refresh-token");
 
         dispatch(tokenRefreshed(data.data.token));
-      } catch(error) {
+      } catch (error) {
         console.error("Refresh token failed:", error);
-        // if (error.response?.status === 500) {
-          // dispatch(logout());
-        // }
       } finally {
         dispatch(authChecked());
       }
@@ -63,20 +60,20 @@ function AppRoutes() {
     }
   };
 
-  if (!checked) {
-    return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
-        <p>Restoring session...</p>
-      </div>
-    );
-  }
+  // if (!checked) {
+  //   return (
+  //     <div
+  //       style={{
+  //         display: "flex",
+  //         justifyContent: "center",
+  //         alignItems: "center",
+  //         height: "100vh",
+  //       }}
+  //     >
+  //       <p>Restoring session...</p>
+  //     </div>
+  //   );
+  // }
 
   return (
     <>
