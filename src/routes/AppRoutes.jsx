@@ -79,9 +79,8 @@ function AppRoutes() {
     <>
       <Navbar user={user} onLogout={handleLogout} />
 
-      <Suspense fallback={<p>Loading page...</p>}>
-        <Routes>
-          {/* <Routes>
+      <Routes>
+        {/* <Routes>
           <Route
             path="/"
             element={
@@ -93,44 +92,44 @@ function AppRoutes() {
             }
           /> */}
 
-          <Route
-            path="/"
-            element={
-              user?.role === "OWNER" ? (
-                <Navigate to="/owner" replace />
-              ) : user?.role === "ADMIN" ? (
-                <Navigate to="/admin/dashboard" replace />
-              ) : (
-                <Home />
-              )
-            }
-          />
+        <Route
+          path="/"
+          element={
+            user?.role === "OWNER" ? (
+              <Navigate to="/owner" replace />
+            ) : user?.role === "ADMIN" ? (
+              <Navigate to="/admin/dashboard" replace />
+            ) : (
+              <Home />
+            )
+          }
+        />
 
-          <Route element={<AuthLayout />}>
-            {/* <Route path="/login" element={<Login />} />
+        <Route element={<AuthLayout />}>
+          {/* <Route path="/login" element={<Login />} />
 
             <Route path="/register" element={<Register />} /> */}
 
-            <Route
-              path="/login"
-              element={user ? <Navigate to="/" replace /> : <Login />}
-            />
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/" replace /> : <Login />}
+          />
 
-            <Route
-              path="/register"
-              element={user ? <Register /> : <Register />}
-            />
-          </Route>
+          <Route
+            path="/register"
+            element={user ? <Register /> : <Register />}
+          />
+        </Route>
 
-          {user?.role === "CUSTOMER" && (
-            <>
-              <Route path="/hoteldetail/:id" element={<HotelDetails />} />
-              <Route path="/checkout/:roomId/:hotelId" element={<Booking />} />
-              <Route path="/hotels" element={<HotelsList />} />
-            </>
-          )}
+        {user?.role === "CUSTOMER" && (
+          <>
+            <Route path="/hoteldetail/:id" element={<HotelDetails />} />
+            <Route path="/checkout/:roomId/:hotelId" element={<Booking />} />
+            <Route path="/hotels" element={<HotelsList />} />
+          </>
+        )}
 
-          {/* {user?.role === "OWNER" && (
+        {/* {user?.role === "OWNER" && (
             <>
               <Route path="/allhotels" element={<AllhotelsOwners />} />
               <Route path="/owner-detail/:id" element={<OwnerHotelDeatail />} />
@@ -139,29 +138,25 @@ function AppRoutes() {
           </Routes>
           </Suspense> */}
 
-          {user?.role === "OWNER" && (
-            <Route path="/" element={<OwnerLayouts />}>
-              <Route index element={<OwnerPage />} />
-              <Route path="allhotels" element={<AllhotelsOwners />} />
-              <Route path="detail/:id" element={<OwnerHotelDeatail />} />
-              <Route path="/rooms/add/:id" element={<OwnerAddRooms />} />
-            </Route>
-          )}
+        {user?.role === "OWNER" && (
+          <Route path="/" element={<OwnerLayouts />}>
+            <Route index element={<OwnerPage />} />
+            <Route path="allhotels" element={<AllhotelsOwners />} />
+            <Route path="detail/:id" element={<OwnerHotelDeatail />} />
+            <Route path="/rooms/add/:id" element={<OwnerAddRooms />} />
+          </Route>
+        )}
 
-          {user?.role === "ADMIN" && (
-            <Route path="/admin" element={<AdminLaout />}>
-              <Route path="users" element={<AdminHome />} />
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="manage/owners" element={<AdminOwnerManage />} />
-            </Route>
-          )}
+        {user?.role === "ADMIN" && (
+          <Route path="/admin" element={<AdminLaout />}>
+            <Route path="users" element={<AdminHome />} />
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="manage/owners" element={<AdminOwnerManage />} />
+          </Route>
+        )}
 
-          <Route
-            path="/booking/confirmation/:id"
-            element={<BookingConfirm />}
-          />
-        </Routes>
-      </Suspense>
+        <Route path="/booking/confirmation/:id" element={<BookingConfirm />} />
+      </Routes>
       <Toaster richColors position="top-right" />
     </>
   );
