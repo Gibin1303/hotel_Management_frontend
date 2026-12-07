@@ -58,13 +58,6 @@ const mobileLink = ({ isActive }) =>
     isActive ? "text-[#dbc17e]" : "text-[#ecede8]"
   }`;
 
-/**
- * Props:
- *  user:     { name, email } or null when logged out
- *  onLogout: function called when the user clicks Logout
- *
- * */
-
 export default function Navbar({ user = null, onLogout }) {
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState(false);
@@ -89,18 +82,9 @@ export default function Navbar({ user = null, onLogout }) {
           Aurelian<span className="text-[#c8a86b]"> Hotels</span>
         </Link>
 
-        {/* Desktop links */}
-        {/* <ul className="hidden items-center gap-8 md:flex">
-          {(user?.role === "CUSTOMER" || "OWNER" ? LINKS : OwnerLinks).map((l) => (
-            <li key={l.to}>
-              <NavLink to={l.to} end={l.end} className={desktopLink}>
-                {l.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul> */}
-
-        <ul className="hidden items-center gap-8 md:flex ">
+        <ul
+          className={`hidden items-center gap-8 md:flex ${!user && "pointer-events-none"}`}
+        >
           {user?.role != "ADMIN" &&
             (["CUSTOMER", "OWNER"].includes(user?.role)
               ? LINKS
@@ -116,22 +100,20 @@ export default function Navbar({ user = null, onLogout }) {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
-       
-          {( user?.role === "CUSTOMER") ? (
+          {user?.role === "CUSTOMER" ? (
             <Button className="w-56 bg-gradient-to-br from-[#dbc17e] via-[#c8a86b] to-[#a98a4e] font-semibold text-[#091c1f]">
               <Link to="/register" state={{ role: "OWNER" }}>
                 Become Owner..?
               </Link>
             </Button>
-          ) : user?.role === "OWNER" ?
-         (
+          ) : user?.role === "OWNER" ? (
             <button
               className="w-56 rounded-md bg-gradient-to-br from-[#dbc17e] via-[#c8a86b] to-[#a98a4e] px-4 py-2 font-semibold text-[#091c1f]"
               onClick={() => setModal(true)}
             >
               Create Hotel
             </button>
-          ):null}
+          ) : null}
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -258,13 +240,11 @@ export default function Navbar({ user = null, onLogout }) {
                     onClick={() => {
                       close();
                       onLogout?.();
-                      navigate("/login")
+                      navigate("/login");
                     }}
                   >
                     Logout
                   </Button>
-
-                 
 
                   {user?.role === "CUSTOMER" ? (
                     <Button className="w-56 bg-gradient-to-br from-[#dbc17e] via-[#c8a86b] to-[#a98a4e] font-semibold text-[#091c1f]">

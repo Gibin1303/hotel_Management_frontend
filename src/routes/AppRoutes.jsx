@@ -80,18 +80,7 @@ function AppRoutes() {
       <Navbar user={user} onLogout={handleLogout} />
 
       <Routes>
-        {/* <Routes>
-          <Route
-            path="/"
-            element={
-              user?.role === "OWNER" ? (
-                <Navigate to="/owner" replace />
-              ) : user?.role === "CUSTOMER" ? (
-                <Home />
-              ) :  <Navigate to="/admin/dashboard" replace />
-            }
-          /> */}
-
+      
         <Route
           path="/"
           element={
